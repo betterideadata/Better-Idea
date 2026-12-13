@@ -445,7 +445,7 @@ html.mob :is(#nfbar,main>.row:has(>#qs),#p3 .row:has(>#cq),#p6 .row:has(>#vq),#e
 <main>
 <div id="msg" class="card hide"></div>
 <div id="rbn" class="hide" style="margin:8px 0;padding:10px 14px;border-radius:10px;background:rgba(180,35,24,.12);color:var(--bad);font-weight:700;cursor:pointer"><span id="rbx" title="Hide for now" style="float:right;margin-left:10px">✕</span><span id="rbt"></span></div>
-<div class="tabs"><button id="t1" class="on">NEW SALE</button><button id="t11">ALL INVOICES</button><button id="t7">OFFICE EXPENSES</button><button id="t3">CLIENT &amp; VENDOR</button><button id="t6" style="display:none!important">VENDORS</button><button id="t2">MONTHLY SUMMARY</button><button id="t4">REFUNDS</button><button id="t5" class="hide">REFUND SUMMARY</button><button id="t10">LEDGERS</button><button id="t13">INVESTORS &amp; LOANS</button><button id="t14">BANKING</button><button id="t8">PROFIT CHART</button><button id="t9">REMINDERS</button><button id="tset" class="hide">SETTINGS</button></div>
+<div class="tabs"><button id="t1" class="on">NEW SALE</button><button id="t11">ALL INVOICES</button><button id="t7">OFFICE EXPENSES</button><button id="t10">LEDGERS</button><button id="t13">INVESTORS &amp; LOANS</button><button id="t2">MONTHLY SUMMARY</button><button id="t8">PROFIT CHART</button><button id="t4">REFUNDS</button><button id="t5" class="hide">REFUND SUMMARY</button><button id="t14">BANKING</button><button id="t3">CLIENT &amp; VENDOR</button><button id="t6" style="display:none!important">VENDORS</button><button id="t9">REMINDERS</button><button id="tset" class="hide">SETTINGS</button></div>
 <div class="phd" id="nstitle"><div><h2 class="ptt">New Sale</h2></div></div><div class="row"><label style="flex-direction:row;align-items:center;gap:6px">Currency<select id="cur"></select></label>
 <input id="qs" type="search" placeholder="Search invoice no. (full or part)" style="min-width:240px"><span id="xbox" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><label style="flex-direction:row;align-items:center;gap:6px">Month<select id="xm" title="Month to export"><option value="" hidden>Custom dates</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label><label style="flex-direction:row;align-items:center;gap:6px">From<input type="date" id="xf" title="Export from date"></label><label style="flex-direction:row;align-items:center;gap:6px">To<input type="date" id="xt" title="Export to date"></label></span><button id="csv">Export Sale Entries in CSV</button><button id="csvpdf">Export Sale Entries to PDF</button><label id="nskl" style="flex-direction:row;align-items:center;gap:6px;cursor:pointer;white-space:nowrap"><input type="checkbox" id="nskh" style="width:auto;margin:0"> Hide figures bar</label></div>
 
@@ -2647,7 +2647,7 @@ html.mob:not(.mpmod) #mphome{display:block}
 </style>
 <script id="mpCjs">
 (function(){
- var M=[['t1','New Sale','+','#e8742a'],['t11','All Invoices','▤','#2c4290'],['t7','Office Expenses','Rs','#d9534f'],['t3','Client & Vendor','☺','#14224f'],['t2','Monthly Summary','▥','#7a4bc2'],['t4','Refunds','↺','#c0392b'],['t10','Ledgers','≡','#0f8a6a'],['t13','Investors & Loans','⛁','#2a7ab5'],['t14','Banking','▣','#12887f'],['t8','Profit Chart','↗','#e08a1e'],['t9','Reminders','◉','#2e9e5b'],['tset','Settings','⚙','#5b6690']];
+ var M=[['t1','New Sale','+','#e8742a'],['t11','All Invoices','▤','#2c4290'],['t7','Office Expenses','💸','#d9534f'],['t10','Ledgers','≡','#0f8a6a'],['t13','Investors & Loans','⛁','#2a7ab5'],['t2','Monthly Summary','▥','#7a4bc2'],['t8','Profit Chart','↗','#e08a1e'],['t4','Refunds','↺','#c0392b'],['t14','Banking','▣','#12887f'],['t3','Client & Vendor','☺','#14224f'],['t9','Reminders','◉','#2e9e5b'],['tset','Settings','⚙','#5b6690']];
  var de=document.documentElement;
  function build(){
   var h=document.querySelector('header');if(!h||!document.getElementById('t1')||document.getElementById('mphome'))return;
@@ -2780,4 +2780,44 @@ new MutationObserver(function(){upd()}).observe(w,{childList:true});
 f.addEventListener("submit",function(e){var L=low();if(L.length&&!chk.checked){e.preventDefault();e.stopImmediatePropagation();upd();box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");box.scrollIntoView({block:"center",behavior:"smooth"})}},true);
 f.addEventListener("reset",function(){setTimeout(function(){chk.checked=false;upd()},20)});
 document.addEventListener("click",function(e){if(e.target&&e.target.id==="addit")setTimeout(upd,0)});
-})();</script></body></html>
+})();</script><style id="nozoom">@media (pointer:coarse){html:not(#x) body input:not([type=checkbox]):not([type=radio]):not(#y),html:not(#x) body select:not(#y),html:not(#x) body textarea:not(#y){font-size:16px!important}}</style>
+<script id="nozoomjs">(function(){if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return;
+var m=document.querySelector('meta[name="viewport"]');if(!m)return;var base=m.getAttribute("content")||"width=device-width, initial-scale=1";if(/maximum-scale/.test(base))return;
+function reset(){m.setAttribute("content",base+", maximum-scale=1");setTimeout(function(){m.setAttribute("content",base)},350)}
+document.addEventListener("focusout",function(e){var t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))setTimeout(reset,60)},true);
+var b=document.getElementById("lkb");if(b)b.addEventListener("click",function(){setTimeout(reset,80)});
+window.addEventListener("pageshow",function(){setTimeout(reset,200)});
+})();</script><style id="mobnav">
+html.mob #mpback{width:auto!important;height:34px!important;border-radius:999px!important;padding:0 16px!important;font-size:13px!important;font-weight:800!important;letter-spacing:.6px;text-transform:uppercase;left:10px!important;top:9px!important}
+html.mob header{padding-left:88px!important}
+html.mob body .ivc{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important;padding:10px 12px!important;border-radius:14px!important}
+html.mob body .ivc .ivav{flex:0 0 32px!important;width:32px!important;height:32px!important;font-size:11px!important}
+html.mob body .ivc .ivm{flex:1 1 0!important;min-width:0!important}
+html.mob body .ivc .ivm b{font-size:13px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.mob body .ivc .ivm .mu{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.mob body .ivc .ivd{flex:0 0 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:2px!important;text-align:right!important}
+html.mob body .ivc .ivd .mu{font-size:10px!important}
+html.mob body .ivc .ivp{order:5;flex:1 1 100%!important;margin:0!important}
+html.mob body .ivc .ivh{display:flex!important;justify-content:space-between!important;font-size:10.5px!important;margin:0 0 3px!important}
+html.mob body .ivc .ivh b{font-size:12px!important}
+html.mob body .ivc .ivbar{height:4px!important;border-radius:4px!important}
+html.mob body .ivc .ivbar i{height:4px!important;border-radius:4px!important}
+html.mob body .ivc .ivg{order:6;flex:0 0 auto!important;display:flex!important;align-items:baseline!important;gap:4px!important;margin:0!important;text-align:left!important}
+html.mob body .ivc .ivg b{font-size:14px!important}
+html.mob body .ivc .ivg small{font-size:8.5px!important;letter-spacing:.3px}
+html.mob body .ivc .ivb{order:7;flex:1 1 auto!important;display:flex!important;align-items:baseline!important;gap:4px!important;margin:0!important;text-align:left!important;min-width:0}
+html.mob body .ivc .ivb .mu{font-size:9px!important}
+html.mob body .ivc .ivb b{font-size:14px!important}
+html.mob body .ivc .iva{order:8;flex:0 0 auto!important;display:flex!important;gap:5px!important;margin:0!important}
+html.mob body .ivc .iva button{padding:5px 10px!important;font-size:10.5px!important;min-height:0!important;border-radius:9px!important}
+</style>
+<script id="mobnavjs">(function(){
+var de=document.documentElement;
+function lab(){var b=document.getElementById("mpback");if(b&&b.textContent!=="Back"){b.textContent="Back";b.title="Back to menu"}}
+lab();new MutationObserver(lab).observe(document.body,{childList:true,subtree:true});
+function hz(el){while(el&&el!==document.body){var cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+4)return true;el=el.parentElement}return false}
+function open(id){var e=document.getElementById(id);return e&&!e.classList.contains("hide")&&e.offsetParent!==null}
+var sx=0,sy=0,st=0,ok=false;
+document.addEventListener("touchstart",function(e){ok=false;if(!de.classList.contains("mpmod")||e.touches.length!==1)return;var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;if(hz(e.target))return;ok=true},{passive:true});
+document.addEventListener("touchend",function(e){if(!ok)return;ok=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(dx>80&&Math.abs(dy)<60&&dx>Math.abs(dy)*2&&Date.now()-st<900){if(open("dg")||open("lgv")||open("inv")||open("vnm"))return;var b=document.getElementById("mpback");if(b)b.click()}},{passive:true});
+})();</script><style id="nors">html body #t7::before{content:"\1F4B8"!important}</style></body></html>
